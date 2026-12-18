@@ -3,6 +3,7 @@ using System.Windows.Threading;
 using SOG_DevOpsLastActivities.Services;
 using SOG_DevOpsLastActivities.ViewModels;
 using SOG_DevOpsLastActivities.Views;
+using WpfKit.Windows;
 
 namespace SOG_DevOpsLastActivities;
 
@@ -15,6 +16,7 @@ public partial class App : Application
 
         var viewModel = new MainViewModel(new ConfigStore());
         var window = new MainWindow { DataContext = viewModel };
+        window.RememberPlacement(AppSettings.Open(), s => s.Window, (s, p) => s.Window = p);
 
         // The view model decides when a configuration needs editing; the window that does it is
         // a view, so it is handed in rather than created by the view model.

@@ -83,14 +83,24 @@ It reaches Azure DevOps through `Session.Client` (`DevOpsClient`, plain `HttpCli
 
 ## Theme
 
-`Themes/Dark.xaml` is the shared Dark theme, plus styles this tool needed that it lacked:
+The dark theme comes from the [WpfKit](https://www.nuget.org/packages/WpfKit) package
+(`/WpfKit;component/Themes/Dark.xaml`), shared with the author's other WPF tools. The styles this
+tool added to it went back into the shared theme:
 
 - Hyperlink
 - TabControl / TabItem, and a `TabCloseButton` style for closing tabs
 - ProgressBar
 - DatePicker and Calendar, fully re-templated. A DatePicker's `Tag` is shown dimmed while it is empty.
+- `AccentButton` with its own template (the theme's button turns grey on hover). `App.xaml` still
+  defines its own `AccentButton` and `MutedText`, with this tool's padding.
 
-All of these are generic and can be copied back into the shared theme.
+The window opens where it was closed, at the same size, maximized or not (kept in
+`%APPDATA%\SOG_DevOpsLastActivities\settings.json`, beside the `Configs` folder; a monitor that is
+gone opens it centred).
+
+`.\publish.ps1` builds `publish\single\SOG_DevOpsLastActivities.exe`: one self-contained file
+(win-x64) that runs without .NET installed, plus the same as a zipped folder for machines that block
+programs unpacking to `%TEMP%`.
 
 ## License
 
